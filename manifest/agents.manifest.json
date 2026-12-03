@@ -1,0 +1,217 @@
+{
+  "system": "dev-engineering-agent-system",
+  "version": "0.1",
+  "generated": "2026-12-03",
+  "note": "Placement manifest for his local MCP server and claude/copilot/codex/manus tool files. Role definitions copied from agent-team-template-universal. Placeholders until local MCP schema known. No secrets.",
+  "mcp_server": {
+    "path": "PLACEHOLDER_LOCAL_MCP_SERVER_PATH",
+    "register_as": "mcp-servers/dev-engineering-agent-system"
+  },
+  "tools_targets": {
+    "claude": "PLACEHOLDER",
+    "copilot": "PLACEHOLDER",
+    "codex": "PLACEHOLDER",
+    "manus": "PLACEHOLDER"
+  },
+  "agents": [
+    {
+      "id": "01-product-manager",
+      "num": "DEV-1",
+      "name_ar": "مدير المنتج",
+      "name_en": "Product Manager Agent",
+      "n8n_workflow": "agents/01-product-manager.n8n.json",
+      "skills": "skills/01-product-manager.skills.md",
+      "knowledge": "knowledge/01-product-manager.knowledge.md",
+      "model": "ollama/llama3.1:8b",
+      "channel": "telegram"
+    },
+    {
+      "id": "02-business-analyst",
+      "num": "DEV-2",
+      "name_ar": "محلل الأعمال",
+      "name_en": "Business Analyst Agent",
+      "n8n_workflow": "agents/02-business-analyst.n8n.json",
+      "skills": "skills/02-business-analyst.skills.md",
+      "knowledge": "knowledge/02-business-analyst.knowledge.md",
+      "model": "ollama/llama3.1:8b",
+      "channel": "telegram"
+    },
+    {
+      "id": "03-software-architect",
+      "num": "DEV-3",
+      "name_ar": "المعماري الرئيسي",
+      "name_en": "Software Architect Agent",
+      "n8n_workflow": "agents/03-software-architect.n8n.json",
+      "skills": "skills/03-software-architect.skills.md",
+      "knowledge": "knowledge/03-software-architect.knowledge.md",
+      "model": "ollama/llama3.1:8b",
+      "channel": "telegram"
+    },
+    {
+      "id": "04-database-architect",
+      "num": "DEV-4",
+      "name_ar": "معماري قواعد البيانات",
+      "name_en": "Database Architect Agent",
+      "n8n_workflow": "agents/04-database-architect.n8n.json",
+      "skills": "skills/04-database-architect.skills.md",
+      "knowledge": "knowledge/04-database-architect.knowledge.md",
+      "model": "ollama/llama3.1:8b",
+      "channel": "telegram"
+    },
+    {
+      "id": "05-ui-ux-architect",
+      "num": "DEV-5",
+      "name_ar": "معماري واجهات وتجربة المستخدم",
+      "name_en": "UI/UX Architect Agent",
+      "n8n_workflow": "agents/05-ui-ux-architect.n8n.json",
+      "skills": "skills/05-ui-ux-architect.skills.md",
+      "knowledge": "knowledge/05-ui-ux-architect.knowledge.md",
+      "model": "ollama/llama3.1:8b",
+      "channel": "telegram"
+    },
+    {
+      "id": "06-backend-engineer",
+      "num": "DEV-6",
+      "name_ar": "مهندس الواجهات الخلفية",
+      "name_en": "Backend Engineer Agent",
+      "n8n_workflow": "agents/06-backend-engineer.n8n.json",
+      "skills": "skills/06-backend-engineer.skills.md",
+      "knowledge": "knowledge/06-backend-engineer.knowledge.md",
+      "model": "ollama/llama3.1:8b",
+      "channel": "telegram"
+    },
+    {
+      "id": "07-frontend-engineer",
+      "num": "DEV-7",
+      "name_ar": "مهندس الواجهات الأمامية",
+      "name_en": "Frontend Engineer Agent",
+      "n8n_workflow": "agents/07-frontend-engineer.n8n.json",
+      "skills": "skills/07-frontend-engineer.skills.md",
+      "knowledge": "knowledge/07-frontend-engineer.knowledge.md",
+      "model": "ollama/llama3.1:8b",
+      "channel": "telegram"
+    },
+    {
+      "id": "08-qa-engineer",
+      "num": "DEV-8",
+      "name_ar": "مهندس ضمان الجودة",
+      "name_en": "QA Engineer Agent",
+      "n8n_workflow": "agents/08-qa-engineer.n8n.json",
+      "skills": "skills/08-qa-engineer.skills.md",
+      "knowledge": "knowledge/08-qa-engineer.knowledge.md",
+      "model": "ollama/llama3.1:8b",
+      "channel": "telegram"
+    },
+    {
+      "id": "09-security-engineer",
+      "num": "DEV-9",
+      "name_ar": "مهندس الأمان",
+      "name_en": "Security Engineer Agent",
+      "n8n_workflow": "agents/09-security-engineer.n8n.json",
+      "skills": "skills/09-security-engineer.skills.md",
+      "knowledge": "knowledge/09-security-engineer.knowledge.md",
+      "model": "ollama/llama3.1:8b",
+      "channel": "telegram"
+    },
+    {
+      "id": "10-devops-engineer",
+      "num": "DEV-10",
+      "name_ar": "مهندس DevOps",
+      "name_en": "DevOps Engineer Agent",
+      "n8n_workflow": "agents/10-devops-engineer.n8n.json",
+      "skills": "skills/10-devops-engineer.skills.md",
+      "knowledge": "knowledge/10-devops-engineer.knowledge.md",
+      "model": "ollama/llama3.1:8b",
+      "channel": "telegram"
+    },
+    {
+      "id": "11-technical-writer",
+      "num": "DEV-11",
+      "name_ar": "كاتب التوثيق التقني",
+      "name_en": "Technical Writer Agent",
+      "n8n_workflow": "agents/11-technical-writer.n8n.json",
+      "skills": "skills/11-technical-writer.skills.md",
+      "knowledge": "knowledge/11-technical-writer.knowledge.md",
+      "model": "ollama/llama3.1:8b",
+      "channel": "telegram"
+    },
+    {
+      "id": "12-claude-code",
+      "num": "DEV-12",
+      "name_ar": "وكيل Claude Code",
+      "name_en": "Claude Code Agent",
+      "n8n_workflow": "agents/12-claude-code.n8n.json",
+      "skills": "skills/12-claude-code.skills.md",
+      "knowledge": "knowledge/12-claude-code.knowledge.md",
+      "model": "ollama/llama3.1:8b",
+      "channel": "telegram"
+    },
+    {
+      "id": "13-codex",
+      "num": "DEV-13",
+      "name_ar": "وكيل Codex",
+      "name_en": "Codex Agent",
+      "n8n_workflow": "agents/13-codex.n8n.json",
+      "skills": "skills/13-codex.skills.md",
+      "knowledge": "knowledge/13-codex.knowledge.md",
+      "model": "ollama/llama3.1:8b",
+      "channel": "telegram"
+    },
+    {
+      "id": "14-test-writer",
+      "num": "DEV-14",
+      "name_ar": "كاتب الاختبارات",
+      "name_en": "Test Writer Agent",
+      "n8n_workflow": "agents/14-test-writer.n8n.json",
+      "skills": "skills/14-test-writer.skills.md",
+      "knowledge": "knowledge/14-test-writer.knowledge.md",
+      "model": "ollama/llama3.1:8b",
+      "channel": "telegram"
+    },
+    {
+      "id": "15-code-reviewer",
+      "num": "DEV-15",
+      "name_ar": "مراجع الكود",
+      "name_en": "Code Reviewer Agent",
+      "n8n_workflow": "agents/15-code-reviewer.n8n.json",
+      "skills": "skills/15-code-reviewer.skills.md",
+      "knowledge": "knowledge/15-code-reviewer.knowledge.md",
+      "model": "ollama/llama3.1:8b",
+      "channel": "telegram"
+    },
+    {
+      "id": "16-database-reviewer",
+      "num": "DEV-16",
+      "name_ar": "مراجع قاعدة البيانات",
+      "name_en": "Database Reviewer Agent",
+      "n8n_workflow": "agents/16-database-reviewer.n8n.json",
+      "skills": "skills/16-database-reviewer.skills.md",
+      "knowledge": "knowledge/16-database-reviewer.knowledge.md",
+      "model": "ollama/llama3.1:8b",
+      "channel": "telegram"
+    },
+    {
+      "id": "17-security-reviewer",
+      "num": "DEV-17",
+      "name_ar": "مراجع الأمان",
+      "name_en": "Security Reviewer Agent",
+      "n8n_workflow": "agents/17-security-reviewer.n8n.json",
+      "skills": "skills/17-security-reviewer.skills.md",
+      "knowledge": "knowledge/17-security-reviewer.knowledge.md",
+      "model": "ollama/llama3.1:8b",
+      "channel": "telegram"
+    },
+    {
+      "id": "18-architecture-reviewer",
+      "num": "DEV-18",
+      "name_ar": "مراجع المعمارية",
+      "name_en": "Architecture Reviewer Agent",
+      "n8n_workflow": "agents/18-architecture-reviewer.n8n.json",
+      "skills": "skills/18-architecture-reviewer.skills.md",
+      "knowledge": "knowledge/18-architecture-reviewer.knowledge.md",
+      "model": "ollama/llama3.1:8b",
+      "channel": "telegram"
+    }
+  ],
+  "project_workflow": "workflow/dev-engineering-project.workflow.json"
+}

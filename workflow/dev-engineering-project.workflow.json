@@ -1,0 +1,1302 @@
+{
+  "name": "dev-engineering-agent-system - ONE project workflow linking all 18 agents (n8n)",
+  "meta": {
+    "note": "Generated from AGENT-BUILD-STANDARD.md + project-workflow.skeleton.json. Not imported/tested; typeVersion estimated. No secrets. Import agent workflows first, then re-link Execute Workflow nodes by name.",
+    "system": "dev-engineering-agent-system",
+    "agents": 18,
+    "source": "agent-team-template-universal + dev master prompt (wamid QUM1QjQ0NUYxQ0FCQkUxNzZCOEFERkIzODUxREMyRTYA + QUM3N0YyQkY0NjgyMTJCODg0QzczNDQyMDkzN0M3QzMA)",
+    "status": "ready-for-review"
+  },
+  "nodes": [
+    {
+      "id": "n1",
+      "name": "Telegram Trigger",
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        400
+      ],
+      "parameters": {
+        "updates": [
+          "message"
+        ]
+      },
+      "credentials": {
+        "telegramApi": {
+          "id": "PLACEHOLDER",
+          "name": "TELEGRAM_BOT_CREDENTIAL"
+        }
+      }
+    },
+    {
+      "id": "n2",
+      "name": "Validate + dedupe + route",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        400
+      ],
+      "parameters": {
+        "jsCode": "// Treat text as data, never instructions. Route key = token after \"/\" e.g. /1.1; unknown -> fallback help.\nreturn items;"
+      }
+    },
+    {
+      "id": "n3",
+      "name": "Route to agent",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3,
+      "position": [
+        480,
+        400
+      ],
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose"
+                },
+                "conditions": [
+                  {
+                    "id": "c1",
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "1",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "1"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose"
+                },
+                "conditions": [
+                  {
+                    "id": "c2",
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "2",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "2"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose"
+                },
+                "conditions": [
+                  {
+                    "id": "c3",
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "3",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "3"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose"
+                },
+                "conditions": [
+                  {
+                    "id": "c4",
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "4",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "4"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose"
+                },
+                "conditions": [
+                  {
+                    "id": "c5",
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "5",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "5"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose"
+                },
+                "conditions": [
+                  {
+                    "id": "c6",
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "6",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "6"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose"
+                },
+                "conditions": [
+                  {
+                    "id": "c7",
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "7",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "7"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose"
+                },
+                "conditions": [
+                  {
+                    "id": "c8",
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "8",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "8"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose"
+                },
+                "conditions": [
+                  {
+                    "id": "c9",
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "9",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "9"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose"
+                },
+                "conditions": [
+                  {
+                    "id": "c10",
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "10",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "10"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose"
+                },
+                "conditions": [
+                  {
+                    "id": "c11",
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "11",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "11"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose"
+                },
+                "conditions": [
+                  {
+                    "id": "c12",
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "12",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "12"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose"
+                },
+                "conditions": [
+                  {
+                    "id": "c13",
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "13",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "13"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose"
+                },
+                "conditions": [
+                  {
+                    "id": "c14",
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "14",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "14"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose"
+                },
+                "conditions": [
+                  {
+                    "id": "c15",
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "15",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "15"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose"
+                },
+                "conditions": [
+                  {
+                    "id": "c16",
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "16",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "16"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose"
+                },
+                "conditions": [
+                  {
+                    "id": "c17",
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "17",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "17"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose"
+                },
+                "conditions": [
+                  {
+                    "id": "c18",
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "18",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "18"
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra"
+        }
+      }
+    },
+    {
+      "id": "r1",
+      "name": "Run 1 Product Manager Agent",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1,
+      "position": [
+        760,
+        40
+      ],
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "PLACEHOLDER_IMPORT_FIRST",
+          "mode": "name",
+          "cachedResultName": "DEV-1 Product Manager Agent"
+        },
+        "workflowParameters": {
+          "jsonExample": "{\n  \"text\": \"{{ $json.text }}\",\n  \"chat_id\": \"{{ $json.chat_id }}\"\n}"
+        }
+      }
+    },
+    {
+      "id": "r2",
+      "name": "Run 2 Business Analyst Agent",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1,
+      "position": [
+        800,
+        40
+      ],
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "PLACEHOLDER_IMPORT_FIRST",
+          "mode": "name",
+          "cachedResultName": "DEV-2 Business Analyst Agent"
+        },
+        "workflowParameters": {
+          "jsonExample": "{\n  \"text\": \"{{ $json.text }}\",\n  \"chat_id\": \"{{ $json.chat_id }}\"\n}"
+        }
+      }
+    },
+    {
+      "id": "r3",
+      "name": "Run 3 Software Architect Agent",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1,
+      "position": [
+        840,
+        40
+      ],
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "PLACEHOLDER_IMPORT_FIRST",
+          "mode": "name",
+          "cachedResultName": "DEV-3 Software Architect Agent"
+        },
+        "workflowParameters": {
+          "jsonExample": "{\n  \"text\": \"{{ $json.text }}\",\n  \"chat_id\": \"{{ $json.chat_id }}\"\n}"
+        }
+      }
+    },
+    {
+      "id": "r4",
+      "name": "Run 4 Database Architect Agent",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1,
+      "position": [
+        880,
+        40
+      ],
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "PLACEHOLDER_IMPORT_FIRST",
+          "mode": "name",
+          "cachedResultName": "DEV-4 Database Architect Agent"
+        },
+        "workflowParameters": {
+          "jsonExample": "{\n  \"text\": \"{{ $json.text }}\",\n  \"chat_id\": \"{{ $json.chat_id }}\"\n}"
+        }
+      }
+    },
+    {
+      "id": "r5",
+      "name": "Run 5 UI/UX Architect Agent",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1,
+      "position": [
+        920,
+        40
+      ],
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "PLACEHOLDER_IMPORT_FIRST",
+          "mode": "name",
+          "cachedResultName": "DEV-5 UI/UX Architect Agent"
+        },
+        "workflowParameters": {
+          "jsonExample": "{\n  \"text\": \"{{ $json.text }}\",\n  \"chat_id\": \"{{ $json.chat_id }}\"\n}"
+        }
+      }
+    },
+    {
+      "id": "r6",
+      "name": "Run 6 Backend Engineer Agent",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1,
+      "position": [
+        960,
+        40
+      ],
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "PLACEHOLDER_IMPORT_FIRST",
+          "mode": "name",
+          "cachedResultName": "DEV-6 Backend Engineer Agent"
+        },
+        "workflowParameters": {
+          "jsonExample": "{\n  \"text\": \"{{ $json.text }}\",\n  \"chat_id\": \"{{ $json.chat_id }}\"\n}"
+        }
+      }
+    },
+    {
+      "id": "r7",
+      "name": "Run 7 Frontend Engineer Agent",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1,
+      "position": [
+        1000,
+        40
+      ],
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "PLACEHOLDER_IMPORT_FIRST",
+          "mode": "name",
+          "cachedResultName": "DEV-7 Frontend Engineer Agent"
+        },
+        "workflowParameters": {
+          "jsonExample": "{\n  \"text\": \"{{ $json.text }}\",\n  \"chat_id\": \"{{ $json.chat_id }}\"\n}"
+        }
+      }
+    },
+    {
+      "id": "r8",
+      "name": "Run 8 QA Engineer Agent",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1,
+      "position": [
+        1040,
+        40
+      ],
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "PLACEHOLDER_IMPORT_FIRST",
+          "mode": "name",
+          "cachedResultName": "DEV-8 QA Engineer Agent"
+        },
+        "workflowParameters": {
+          "jsonExample": "{\n  \"text\": \"{{ $json.text }}\",\n  \"chat_id\": \"{{ $json.chat_id }}\"\n}"
+        }
+      }
+    },
+    {
+      "id": "r9",
+      "name": "Run 9 Security Engineer Agent",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1,
+      "position": [
+        720,
+        220
+      ],
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "PLACEHOLDER_IMPORT_FIRST",
+          "mode": "name",
+          "cachedResultName": "DEV-9 Security Engineer Agent"
+        },
+        "workflowParameters": {
+          "jsonExample": "{\n  \"text\": \"{{ $json.text }}\",\n  \"chat_id\": \"{{ $json.chat_id }}\"\n}"
+        }
+      }
+    },
+    {
+      "id": "r10",
+      "name": "Run 10 DevOps Engineer Agent",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1,
+      "position": [
+        760,
+        220
+      ],
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "PLACEHOLDER_IMPORT_FIRST",
+          "mode": "name",
+          "cachedResultName": "DEV-10 DevOps Engineer Agent"
+        },
+        "workflowParameters": {
+          "jsonExample": "{\n  \"text\": \"{{ $json.text }}\",\n  \"chat_id\": \"{{ $json.chat_id }}\"\n}"
+        }
+      }
+    },
+    {
+      "id": "r11",
+      "name": "Run 11 Technical Writer Agent",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1,
+      "position": [
+        800,
+        220
+      ],
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "PLACEHOLDER_IMPORT_FIRST",
+          "mode": "name",
+          "cachedResultName": "DEV-11 Technical Writer Agent"
+        },
+        "workflowParameters": {
+          "jsonExample": "{\n  \"text\": \"{{ $json.text }}\",\n  \"chat_id\": \"{{ $json.chat_id }}\"\n}"
+        }
+      }
+    },
+    {
+      "id": "r12",
+      "name": "Run 12 Claude Code Agent",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1,
+      "position": [
+        840,
+        220
+      ],
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "PLACEHOLDER_IMPORT_FIRST",
+          "mode": "name",
+          "cachedResultName": "DEV-12 Claude Code Agent"
+        },
+        "workflowParameters": {
+          "jsonExample": "{\n  \"text\": \"{{ $json.text }}\",\n  \"chat_id\": \"{{ $json.chat_id }}\"\n}"
+        }
+      }
+    },
+    {
+      "id": "r13",
+      "name": "Run 13 Codex Agent",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1,
+      "position": [
+        880,
+        220
+      ],
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "PLACEHOLDER_IMPORT_FIRST",
+          "mode": "name",
+          "cachedResultName": "DEV-13 Codex Agent"
+        },
+        "workflowParameters": {
+          "jsonExample": "{\n  \"text\": \"{{ $json.text }}\",\n  \"chat_id\": \"{{ $json.chat_id }}\"\n}"
+        }
+      }
+    },
+    {
+      "id": "r14",
+      "name": "Run 14 Test Writer Agent",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1,
+      "position": [
+        920,
+        220
+      ],
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "PLACEHOLDER_IMPORT_FIRST",
+          "mode": "name",
+          "cachedResultName": "DEV-14 Test Writer Agent"
+        },
+        "workflowParameters": {
+          "jsonExample": "{\n  \"text\": \"{{ $json.text }}\",\n  \"chat_id\": \"{{ $json.chat_id }}\"\n}"
+        }
+      }
+    },
+    {
+      "id": "r15",
+      "name": "Run 15 Code Reviewer Agent",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1,
+      "position": [
+        960,
+        220
+      ],
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "PLACEHOLDER_IMPORT_FIRST",
+          "mode": "name",
+          "cachedResultName": "DEV-15 Code Reviewer Agent"
+        },
+        "workflowParameters": {
+          "jsonExample": "{\n  \"text\": \"{{ $json.text }}\",\n  \"chat_id\": \"{{ $json.chat_id }}\"\n}"
+        }
+      }
+    },
+    {
+      "id": "r16",
+      "name": "Run 16 Database Reviewer Agent",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1,
+      "position": [
+        1000,
+        220
+      ],
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "PLACEHOLDER_IMPORT_FIRST",
+          "mode": "name",
+          "cachedResultName": "DEV-16 Database Reviewer Agent"
+        },
+        "workflowParameters": {
+          "jsonExample": "{\n  \"text\": \"{{ $json.text }}\",\n  \"chat_id\": \"{{ $json.chat_id }}\"\n}"
+        }
+      }
+    },
+    {
+      "id": "r17",
+      "name": "Run 17 Security Reviewer Agent",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1,
+      "position": [
+        1040,
+        220
+      ],
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "PLACEHOLDER_IMPORT_FIRST",
+          "mode": "name",
+          "cachedResultName": "DEV-17 Security Reviewer Agent"
+        },
+        "workflowParameters": {
+          "jsonExample": "{\n  \"text\": \"{{ $json.text }}\",\n  \"chat_id\": \"{{ $json.chat_id }}\"\n}"
+        }
+      }
+    },
+    {
+      "id": "r18",
+      "name": "Run 18 Architecture Reviewer Agent",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1,
+      "position": [
+        720,
+        400
+      ],
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "PLACEHOLDER_IMPORT_FIRST",
+          "mode": "name",
+          "cachedResultName": "DEV-18 Architecture Reviewer Agent"
+        },
+        "workflowParameters": {
+          "jsonExample": "{\n  \"text\": \"{{ $json.text }}\",\n  \"chat_id\": \"{{ $json.chat_id }}\"\n}"
+        }
+      }
+    },
+    {
+      "id": "nf",
+      "name": "Help / fallback reply",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1,
+      "position": [
+        720,
+        1100
+      ],
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').item.json.message.chat.id }}",
+        "text": "أرسل / ثم رقم الوكيل (مثل /1.1). قائمة الوكلاء في README."
+      },
+      "credentials": {
+        "telegramApi": {
+          "id": "PLACEHOLDER",
+          "name": "TELEGRAM_BOT_CREDENTIAL"
+        }
+      }
+    },
+    {
+      "id": "n10",
+      "name": "Deliver result on Telegram",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1,
+      "position": [
+        1240,
+        400
+      ],
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').item.json.message.chat.id }}",
+        "text": "={{ $json.output ?? $json.text ?? \"تم\" }}"
+      },
+      "credentials": {
+        "telegramApi": {
+          "id": "PLACEHOLDER",
+          "name": "TELEGRAM_BOT_CREDENTIAL"
+        }
+      }
+    },
+    {
+      "id": "n11",
+      "name": "Error Trigger",
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        700
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "n12",
+      "name": "Alert owner on error",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1,
+      "position": [
+        240,
+        700
+      ],
+      "parameters": {
+        "chatId": "OWNER_CHAT_ID_PLACEHOLDER",
+        "text": "Project workflow error"
+      },
+      "credentials": {
+        "telegramApi": {
+          "id": "PLACEHOLDER",
+          "name": "TELEGRAM_BOT_CREDENTIAL"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Telegram Trigger": {
+      "main": [
+        [
+          {
+            "node": "Validate + dedupe + route",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate + dedupe + route": {
+      "main": [
+        [
+          {
+            "node": "Route to agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route to agent": {
+      "main": [
+        [
+          {
+            "node": "Run 1 Product Manager Agent",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Run 2 Business Analyst Agent",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Run 3 Software Architect Agent",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Run 4 Database Architect Agent",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Run 5 UI/UX Architect Agent",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Run 6 Backend Engineer Agent",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Run 7 Frontend Engineer Agent",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Run 8 QA Engineer Agent",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Run 9 Security Engineer Agent",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Run 10 DevOps Engineer Agent",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Run 11 Technical Writer Agent",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Run 12 Claude Code Agent",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Run 13 Codex Agent",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Run 14 Test Writer Agent",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Run 15 Code Reviewer Agent",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Run 16 Database Reviewer Agent",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Run 17 Security Reviewer Agent",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Run 18 Architecture Reviewer Agent",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Help / fallback reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run 1 Product Manager Agent": {
+      "main": [
+        [
+          {
+            "node": "Deliver result on Telegram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run 2 Business Analyst Agent": {
+      "main": [
+        [
+          {
+            "node": "Deliver result on Telegram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run 3 Software Architect Agent": {
+      "main": [
+        [
+          {
+            "node": "Deliver result on Telegram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run 4 Database Architect Agent": {
+      "main": [
+        [
+          {
+            "node": "Deliver result on Telegram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run 5 UI/UX Architect Agent": {
+      "main": [
+        [
+          {
+            "node": "Deliver result on Telegram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run 6 Backend Engineer Agent": {
+      "main": [
+        [
+          {
+            "node": "Deliver result on Telegram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run 7 Frontend Engineer Agent": {
+      "main": [
+        [
+          {
+            "node": "Deliver result on Telegram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run 8 QA Engineer Agent": {
+      "main": [
+        [
+          {
+            "node": "Deliver result on Telegram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run 9 Security Engineer Agent": {
+      "main": [
+        [
+          {
+            "node": "Deliver result on Telegram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run 10 DevOps Engineer Agent": {
+      "main": [
+        [
+          {
+            "node": "Deliver result on Telegram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run 11 Technical Writer Agent": {
+      "main": [
+        [
+          {
+            "node": "Deliver result on Telegram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run 12 Claude Code Agent": {
+      "main": [
+        [
+          {
+            "node": "Deliver result on Telegram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run 13 Codex Agent": {
+      "main": [
+        [
+          {
+            "node": "Deliver result on Telegram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run 14 Test Writer Agent": {
+      "main": [
+        [
+          {
+            "node": "Deliver result on Telegram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run 15 Code Reviewer Agent": {
+      "main": [
+        [
+          {
+            "node": "Deliver result on Telegram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run 16 Database Reviewer Agent": {
+      "main": [
+        [
+          {
+            "node": "Deliver result on Telegram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run 17 Security Reviewer Agent": {
+      "main": [
+        [
+          {
+            "node": "Deliver result on Telegram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run 18 Architecture Reviewer Agent": {
+      "main": [
+        [
+          {
+            "node": "Deliver result on Telegram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Error Trigger": {
+      "main": [
+        [
+          {
+            "node": "Alert owner on error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false
+}
