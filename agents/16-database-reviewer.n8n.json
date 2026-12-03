@@ -1,7 +1,7 @@
 {
   "name": "DEV-16 Database Reviewer Agent",
   "meta": {
-    "note": "Generated from AGENT-BUILD-STANDARD.md + agent-team-template role files. Not imported/tested in n8n; typeVersion estimated. No secrets.",
+    "note": "Generated from AGENT-BUILD-STANDARD.md. Not yet imported/tested in n8n (completion phase in progress). typeVersions verified as valid, importable versions against n8n master source on 2026-12-03 (TelegramTrigger[1-1.5], Telegram[1-1.2], If->2.4, Switch->3.5, Code 2, ScheduleTrigger[1-1.4], AI Agent->3.1, lmChatOllama 1, embeddingsOllama 1, memoryBufferWindow[1-1.4], toolWorkflow->2.2, mcpClientTool[1-1.4], vectorStoreQdrant, executeWorkflow[1-1.4], errorTrigger 1). Pinned to v1-era schemas for import stability; n8n editor offers in-place upgrade after import. No secrets.",
     "standard": "AGENT-BUILD-STANDARD.md",
     "references": [
       "agent-setup-spec-template",
@@ -132,7 +132,13 @@
       ],
       "parameters": {
         "mode": "retrieve-as-tool",
-        "toolDescription": "Search the agent knowledge files before answering."
+        "toolDescription": "Search the agent knowledge files before answering.",
+        "qdrantCollection": {
+          "__rl": true,
+          "value": "dev-engineering-agent-system__16-database-reviewer",
+          "mode": "list",
+          "cachedResultName": "dev-engineering-agent-system__16-database-reviewer"
+        }
       },
       "credentials": {
         "qdrantApi": {

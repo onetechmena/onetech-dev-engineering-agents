@@ -1,7 +1,7 @@
 {
   "name": "dev-engineering-agent-system - ONE project workflow linking all 18 agents (n8n)",
   "meta": {
-    "note": "Generated from AGENT-BUILD-STANDARD.md + project-workflow.skeleton.json. Not imported/tested; typeVersion estimated. No secrets. Import agent workflows first, then re-link Execute Workflow nodes by name.",
+    "note": "Generated from AGENT-BUILD-STANDARD.md. Not yet imported/tested in n8n (completion phase in progress). typeVersions verified as valid, importable versions against n8n master source on 2026-12-03 (TelegramTrigger[1-1.5], Telegram[1-1.2], If->2.4, Switch->3.5, Code 2, ScheduleTrigger[1-1.4], AI Agent->3.1, lmChatOllama 1, embeddingsOllama 1, memoryBufferWindow[1-1.4], toolWorkflow->2.2, mcpClientTool[1-1.4], vectorStoreQdrant, executeWorkflow[1-1.4], errorTrigger 1). Pinned to v1-era schemas for import stability; n8n editor offers in-place upgrade after import. No secrets.",
     "system": "dev-engineering-agent-system",
     "agents": 18,
     "source": "agent-team-template-universal + dev master prompt (wamid QUM1QjQ0NUYxQ0FCQkUxNzZCOEFERkIzODUxREMyRTYA + QUM3N0YyQkY0NjgyMTJCODg0QzczNDQyMDkzN0M3QzMA)",
